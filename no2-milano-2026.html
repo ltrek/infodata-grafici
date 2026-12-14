@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Il biossido di azoto a Milano, centralina per centralina</title>
+<meta name="description" content="Massimi orari giornalieri del biossido di azoto in cinque stazioni di Milano: 84 date riportate nel file comunale del 2026.">
+<style>
+:root {color-scheme:light;--text:#14243a;--sub:#41526b;--panel:#fff;--paper:#f4f7fc;--line:#d6e0ed;--grid:#e6edf6;--link:#1155a1;--nav:#173e70}
+* {box-sizing:border-box}
+body {font:16px/1.48 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#fff;color:var(--text);margin:0}
+main {max-width:1080px;margin:auto;padding:clamp(4px,1.5vw,14px)}
+a {color:var(--link);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,select:focus-visible {outline:3px solid #d05582;outline-offset:3px}
+.kicker {font-weight:750;text-transform:uppercase;letter-spacing:.13em;font-size:.81rem;color:var(--nav);margin:0 0 10px}
+h1 {font:700 clamp(1.35rem,3.2vw,2.1rem)/1.12 Georgia,serif;letter-spacing:-.031em;max-width:860px;margin:0}
+.deck {margin:8px 0 14px;max-width:780px;color:var(--sub)}
+.panel {background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(13px,3vw,26px)}
+.field-row {display:flex;flex-wrap:wrap;gap:12px 18px;align-items:flex-end}
+.field {display:grid;gap:4px;max-width:100%;flex:0 1 auto}
+.field label {font-size:.875rem;font-weight:720}
+select {font:inherit;color:var(--text);min-height:44px;background:white;border:1px solid #8da1b9;border-radius:8px;padding:8px;max-width:100%}
+.legend {display:flex;flex-wrap:wrap;gap:3px 14px;padding:0;list-style:none;margin:11px 0 5px}
+.legend button {background:none;border:0;padding:5px 2px;color:var(--text);font:inherit;font-size:.88rem;min-height:36px;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.legend button[aria-pressed=false] {color:var(--sub);text-decoration:line-through}
+.sw {width:11px;height:11px;border-radius:50%;background:var(--sw);display:inline-block}
+.plot-wrap {position:relative;width:100%;min-width:0}
+.plot-wrap svg {display:block;width:100%;overflow:visible;font:12px system-ui,sans-serif;touch-action:pan-y}
+.plot-area {fill:white;stroke:var(--line)}
+.axis-text {fill:var(--sub)}
+.unit {fill:var(--text);font-weight:700}
+.axis-line {stroke:var(--grid)}
+.tint {fill:#f1f5fb}
+.selected {stroke:#43698e;stroke-width:1.5;stroke-dasharray:4 4;pointer-events:none}
+.hoverline {stroke:#7891ac;stroke-width:1;pointer-events:none}
+.mark {pointer-events:none;opacity:.72}
+.mark.active {opacity:1;stroke:#fff;stroke-width:1.6}
+.hit {fill:transparent;cursor:crosshair}
+.legend-note {font-size:.83rem;color:var(--sub);margin:0 0 13px}
+.tooltip {position:absolute;z-index:2;max-width:calc(100% - 6px);min-width:min(167px,100%);background:#102640;color:white;padding:8px 11px;border-radius:8px;pointer-events:none;font-size:.84rem;font-variant-numeric:tabular-nums;box-shadow:0 6px 21px rgba(20,36,58,.15)}
+.tooltip strong {display:block;margin-bottom:4px}
+.tooltip-row {display:flex;align-items:baseline;justify-content:space-between;gap:14px}
+.tooltip[hidden] {display:none}
+.readout {margin-top:17px;border-top:1px solid var(--line);padding-top:12px}
+h2 {font:700 1.24rem Georgia,serif;margin:3px 0 2px}
+#date-note {font-size:.875rem;color:var(--sub);margin:4px 0 9px}
+.bars {list-style:none;padding:0;margin:0}
+.bars li {min-height:29px;display:grid;grid-template-columns: minmax(100px,132px) minmax(12px,1fr) 40px;gap:9px;align-items:center;font-size:.9rem}
+.bar {height:9px;background:var(--grid);border-radius:4px;overflow:hidden}
+.bar i {height:100%;display:block;background:var(--sw)}
+.value {font-weight:750;text-align:right;font-variant-numeric:tabular-nums}
+.foot {color:var(--sub);font-size:.86rem}
+.foot p {margin:11px 0}
+summary {font-weight:690;cursor:pointer;color:var(--text);margin:5px 0}
+.actions {display:flex;gap:10px 20px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.actions a {min-height:34px;display:inline-flex;align-items:center;font-weight:620;font-size:.9rem}
+@media (max-width:510px) {
+  .field {flex:1 1 124px}
+  .field select {width:100%}
+  .legend {column-gap:11px}
+  .bars li {grid-template-columns:102px minmax(12px,1fr) 32px}
+  .deck {margin-bottom:17px}
+}
+@media (pointer:coarse) {.legend button,.actions a {min-height:44px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="kicker">Info Data · Qualità dell’aria</p>
+<h1>Il biossido di azoto a Milano, centralina per centralina</h1>
+<p class="deck">Il valore dell’ora con la concentrazione di NO₂ più alta in ciascuna giornata. <strong>Cinque stazioni, 84 date nel file comunale del 2026.</strong></p>
+</header>
+<section class="panel" aria-label="Grafico interattivo delle misure di NO₂">
+<div class="field-row">
+<div class="field"><label for="period">Periodo</label><select id="period">
+<option value="autumn">Ottobre–dicembre</option><option value="winter">Febbraio–marzo</option><option value="all">Tutte le date</option>
+</select></div>
+<div class="field"><label for="day">Data nel file comunale</label><select id="day"></select></div>
+</div>
+<ul class="legend" id="legend" aria-label="Centraline visibili"></ul>
+<div class="plot-wrap" id="wrap">
+<svg id="plot" role="img" aria-labelledby="plot-title plot-desc"></svg>
+<div class="tooltip" id="tip" role="tooltip" hidden></div>
+</div>
+<p class="legend-note">Un punto è un valore pubblicato. L’asse mostra le date del file comunale, non necessariamente il giorno di misura.</p>
+<div class="readout">
+<h2 id="date-label"></h2>
+<p id="date-note"></p>
+<p id="observed-note" class="legend-note" hidden></p>
+<ul class="bars" id="bars" aria-label="Valori per centralina in microgrammi per metro cubo"></ul>
+<div id="status" role="status" style="position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(50%)"></div>
+</div>
+</section>
+<div class="foot">
+<p><strong>Fonte:</strong> <a target="_blank" rel="noopener" href="https://dati.comune.milano.it/dataset/ds2969-rilevazione-qualita-aria-2026">Comune di Milano, rapporto AMAT (DS2969)</a>, misure ARPA Lombardia. Estrazione dal file aggiornato il 12 dicembre 2026. <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by/4.0/deed.it">CC BY 4.0</a>. Elaborazione: selezione delle righe NO₂ e associazione all’<a target="_blank" rel="noopener" href="https://dati.comune.milano.it/dataset/d6960c75-0a02-4fda-a85f-3b1c4aa725d6">anagrafica delle centraline</a>.</p>
+<details><summary>Come leggere i dati</summary>
+<p>Dal 10 febbraio all’11 dicembre 2026: 408 valori numerici e 12 celle vuote. L’asse e il menu usano la data riportata nel file comunale, che può seguire il giorno delle misure. Per le righe datate 3 e 11 dicembre il confronto con le <a target="_blank" rel="noopener" href="https://www.dati.lombardia.it/d/nicp-bhqi">letture orarie di ARPA Lombardia</a> conferma, rispettivamente, misure del 2 e del 10 dicembre. Le altre date non sono state traslate. Il rapporto è sospeso da aprile a settembre; il file non copre tutti i giorni. La concentrazione si riferisce al punto di misura; i massimi delle diverse stazioni possono essere stati registrati in ore diverse. Non sono medie giornaliere o annuali e non indicano l’esposizione di un quartiere.</p>
+</details>
+<div class="actions"><a download="no2-milano-2026-dati.csv" id="csv">Scarica i dati del grafico (CSV)</a> <a target="_blank" rel="noopener" href="https://dati.comune.milano.it/dataset/884b70a5-951c-4c92-931e-52a73d20af9f/resource/1af3c7d2-3456-4f7c-819a-464c989b9ed5/download/qaria_datoariagiornostazione_2026-12-12.csv">File originale del Comune</a></div>
+</div>
+<noscript>Per esplorare il grafico abilita JavaScript nel browser. Puoi comunque aprire il file originale del Comune.</noscript>
+</main>
+<script type="application/json" id="data">{"stations":[{"id":2,"label":"Via Pascal","color":"#075d9b"},{"id":3,"label":"Viale Liguria","color":"#8441a4"},{"id":4,"label":"Viale Marche","color":"#b24b08"},{"id":6,"label":"Via Senato","color":"#007965"},{"id":7,"label":"Verziere","color":"#ad2e57"}],"rows":[["2026-02-10",58,67,61,49,48],["2026-02-11",58,61,59,58,54],["2026-02-12",64,66,62,64,null],["2026-02-13",52,51,55,59,null],["2026-02-16",69,71,76,81,75],["2026-02-17",59,61,57,73,61],["2026-02-18",66,85,71,71,66],["2026-02-19",77,89,75,81,76],["2026-02-20",58,58,63,52,53],["2026-02-23",72,71,71,null,59],["2026-02-24",81,88,75,null,84],["2026-02-25",61,64,60,null,null],["2026-02-26",75,65,65,null,68],["2026-02-27",76,89,75,75,73],["2026-03-02",71,78,68,69,65],["2026-03-03",49,55,58,41,38],["2026-03-04",72,69,69,51,53],["2026-03-05",74,71,null,65,61],["2026-03-06",47,47,55,36,35],["2026-03-09",75,80,73,79,70],["2026-03-10",61,63,71,null,69],["2026-03-11",60,63,61,null,63],["2026-03-12",57,66,67,null,40],["2026-03-13",65,77,69,67,65],["2026-03-16",36,49,47,40,37],["2026-03-17",53,55,53,56,51],["2026-03-18",43,52,64,42,50],["2026-03-19",39,58,55,43,39],["2026-03-20",77,87,80,60,60],["2026-03-21",74,75,79,60,58],["2026-03-22",52,54,71,57,47],["2026-03-23",39,46,65,36,32],["2026-03-24",86,93,91,57,57],["2026-03-25",103,110,98,93,102],["2026-03-26",98,96,91,100,97],["2026-03-27",15,29,34,29,22],["2026-03-30",59,79,71,62,55],["2026-03-31",62,63,68,60,59],["2026-10-01",72,92,109,71,62],["2026-10-02",81,91,105,75,72],["2026-10-05",89,106,123,72,75],["2026-10-06",76,73,84,55,62],["2026-10-07",59,68,68,60,54],["2026-10-08",49,61,64,50,51],["2026-10-09",36,51,47,41,38],["2026-10-12",44,56,68,47,41],["2026-10-13",50,53,51,57,45],["2026-10-14",60,61,72,53,46],["2026-10-15",60,76,88,72,73],["2026-10-19",25,40,40,26,26],["2026-10-20",44,53,57,50,47],["2026-10-21",35,43,48,42,39],["2026-10-22",23,28,52,23,29],["2026-10-23",71,71,87,70,68],["2026-10-26",37,48,43,42,39],["2026-10-27",64,67,69,63,64],["2026-10-28",67,79,83,75,76],["2026-10-29",70,73,82,68,70],["2026-10-30",77,91,95,79,83],["2026-11-02",62,64,65,54,55],["2026-11-03",68,72,78,68,69],["2026-11-04",59,64,66,61,62],["2026-11-05",55,54,52,53,51],["2026-11-06",60,59,65,55,38],["2026-11-09",37,43,62,41,null],["2026-11-10",38,43,47,45,44],["2026-11-11",35,28,37,39,37],["2026-11-12",36,33,40,48,41],["2026-11-13",38,37,43,42,40],["2026-11-16",25,38,40,30,26],["2026-11-17",56,55,59,57,59],["2026-11-18",49,50,52,52,56],["2026-11-23",39,41,50,43,42],["2026-11-24",47,56,56,50,48],["2026-11-25",41,43,50,48,47],["2026-11-26",53,59,56,56,56],["2026-11-27",51,51,49,50,54],["2026-11-30",72,64,69,59,64],["2026-12-01",62,65,65,54,53],["2026-12-02",63,62,63,55,60],["2026-12-03",85,97,84,72,69],["2026-12-09",75,78,72,72,70],["2026-12-10",83,87,82,80,81],["2026-12-11",67,73,80,62,65]]}</script>
+<script>
+'use strict';
+(() => {
+  const d=JSON.parse(document.getElementById('data').textContent);
+  const el=id=>document.getElementById(id);
+  const svg=el('plot'), wrap=el('wrap'), day=el('day'), period=el('period'), tip=el('tip'), legend=el('legend'), bars=el('bars');
+  const NS='http://www.w3.org/2000/svg', DAY=86400000;
+  const stamp=t=>Date.parse(t+'T00:00:00Z');
+  const formatter=new Intl.DateTimeFormat('it-IT',{dateStyle:'long',timeZone:'UTC'});
+  const short=new Intl.DateTimeFormat('it-IT',{day:'numeric',month:'short',timeZone:'UTC'});
+  const iso=n=>new Date(n).toISOString().slice(0,10);
+  const pretty=t=>formatter.format(stamp(t));
+  const num=new Intl.NumberFormat('it-IT',{maximumFractionDigits:2});
+  const observed={'2026-12-03':'2026-12-02','2026-12-11':'2026-12-10'};
+  const all=d.rows.map(r=>({date:r[0],t:stamp(r[0]),v:r.slice(1)}));
+  const visible=d.stations.map(()=>true);
+  const yMax=Math.ceil((Math.max(...all.flatMap(x=>x.v.filter(Number.isFinite)))+8)/20)*20;
+  let set=[], selectedDate=all.at(-1).date, selectedLine=null, hovered=null, positions=null;
+  function make(tag,attrs={},str){
+    const l=document.createElementNS(NS,tag);
+    for(const [k,v] of Object.entries(attrs)) l.setAttribute(k,v);
+    if(str!==undefined) l.textContent=str;
+    return l;
+  }
+  function html(tag,str,cl){const l=document.createElement(tag);if(str!==undefined)l.textContent=str;if(cl)l.className=cl;return l;}
+  function isIn(a){return period.value==='all'||(period.value==='winter'?a.date<'2026-04-01':a.date>='2026-10-01');}
+  function sync(){
+    hide();
+    set=all.filter(isIn);
+    if(!set.some(x=>x.date===selectedDate))selectedDate=set.at(-1).date;
+    day.replaceChildren(...set.slice().reverse().map(x=>{const o=html('option',pretty(x.date));o.value=x.date;return o;}));
+    day.value=selectedDate;
+    draw();
+    readings();
+  }
+  function selectDate(obj){
+    selectedDate=obj.date; day.value=obj.date;hide();draw();readings();
+    el('status').textContent='Giorno selezionato: '+pretty(obj.date);
+  }
+  function readings(){
+    const row=set.find(x=>x.date===selectedDate);
+    const shown=d.stations.map((station,i)=>({station,value:row.v[i],on:visible[i]})).filter(x=>x.on);
+    shown.sort((a,b)=>(b.value??-1)-(a.value??-1)||a.station.label.localeCompare(b.station.label,'it'));
+    el('date-label').textContent=pretty(row.date)+' · Data nel file';
+    const note=el('observed-note');
+    note.hidden=!observed[row.date];
+    note.textContent=observed[row.date]?'Misure del '+pretty(observed[row.date])+' (verifica sulle letture orarie ARPA).':'';
+    const nums=shown.map(x=>x.value).filter(Number.isFinite);
+    el('date-note').textContent=nums.length>1?'Da '+num.format(Math.min(...nums))+' a '+num.format(Math.max(...nums))+' µg/m³ nelle stazioni visibili.':(nums.length===1?'Un valore disponibile nelle stazioni visibili.':'Nessun valore per le stazioni visibili.');
+    bars.replaceChildren(...shown.map(({station,value})=>{
+      const li=html('li');li.setAttribute('aria-label',station.label+': '+(value===null?'dato non disponibile':num.format(value)+' microgrammi per metro cubo'));
+      const track=html('span',undefined,'bar');track.setAttribute('aria-hidden','true');
+      if(value!==null){const fill=html('i');fill.style.width=(100*value/yMax)+'%';fill.style.setProperty('--sw',station.color);track.append(fill);}
+      li.append(html('span',station.label),track,html('span',value===null?'n.d.':num.format(value),'value'));
+      return li;
+    }));
+  }
+  function hide(){tip.hidden=true;if(hovered){hovered.remove();hovered=null;}}
+  function nearest(t){
+    let lo=0,hi=set.length-1;
+    while(lo<hi){const mid=Math.floor((lo+hi)/2);if(set[mid].t<t)lo=mid+1;else hi=mid;}
+    return lo>0 && Math.abs(t-set[lo-1].t)<=Math.abs(t-set[lo].t)?set[lo-1]:set[lo];
+  }
+  function hover(x,y,hx){
+    const dat=nearest(positions.left+(x-positions.L)*positions.span/positions.pw);
+    if(Math.abs(positions.x(dat.t)-x)>25){hide();return;}
+    hide();
+    hovered=make('line',{x1:positions.x(dat.t),x2:positions.x(dat.t),y1:positions.T,y2:positions.T+positions.ph,class:'hoverline'});
+    svg.insertBefore(hovered,hx);
+    tip.replaceChildren(html('strong','Nel file: '+pretty(dat.date)));
+    if(observed[dat.date])tip.append(html('div','Misure del '+pretty(observed[dat.date])));
+    dat.v.forEach((v,i)=>{if(!visible[i])return;const r=html('div',undefined,'tooltip-row');r.append(html('span',d.stations[i].label),html('span',v===null?'n.d.':num.format(v)+' µg/m³'));tip.append(r);});
+    tip.hidden=false;
+    const w=tip.offsetWidth,h=tip.offsetHeight;
+    tip.style.left=Math.max(2,Math.min(x+12,positions.W-w-3))+'px';
+    tip.style.top=Math.max(0,Math.min(y+10,positions.H-h-2))+'px';
+  }
+  function draw(){
+    const W=Math.round(wrap.clientWidth);
+    if(W<100||!set.length)return;
+    const H=W<490?280:340,L=W<450?40:48,R=14,T=25,B=32,pw=W-L-R,ph=H-T-B;
+    const left=set[0].t-DAY*.6, right=set.at(-1).t+DAY*.6,span=right-left;
+    const x=t=>L+(t-left)*pw/span,y=v=>T+ph-(v/yMax)*ph;
+    positions={W,H,L,T,left,right,span,pw,ph,x};
+    svg.setAttribute('viewBox','0 0 '+W+' '+H);
+    svg.style.height=H+'px';
+    const title=make('title',{id:'plot-title'},'Concentrazione massima oraria di NO₂, per data e centralina');
+    const desc=make('desc',{id:'plot-desc'},'Punti delle singole stazioni, da '+pretty(set[0].date)+' a '+pretty(set.at(-1).date)+'. I valori del giorno selezionato sono elencati sotto il grafico.');
+    const g=[title,desc,make('rect',{x:L,y:T,width:pw,height:ph,class:'plot-area'})];
+    if(period.value==='all'){
+      const a=x(stamp('2026-04-01')),b=x(stamp('2026-10-01'));
+      g.push(make('rect',{x:a,y:T,width:b-a,height:ph,class:'tint'}));
+      g.push(make('text',{x:(a+b)/2,y:T+19,'text-anchor':'middle',class:'axis-text'},W>560?'Aprile–settembre: rapporto sospeso':'Pausa del rapporto'));
+    }
+    for(let n=0;n<=yMax;n+=W<490?40:20){
+      g.push(make('line',{x1:L,x2:L+pw,y1:y(n),y2:y(n),class:'axis-line'}));
+      g.push(make('text',{x:L-6,y:y(n)+4,'text-anchor':'end',class:'axis-text'},String(n)));
+    }
+    g.push(make('text',{x:L,y:14,class:'unit'},'µg/m³'));
+    const tickN=W<490?4:6;
+    for(let j=0;j<tickN;j++){
+      const t=Math.round((set[0].t+(set.at(-1).t-set[0].t)*j/(tickN-1))/DAY)*DAY;
+      g.push(make('line',{x1:x(t),x2:x(t),y1:T+ph,y2:T+ph+4,class:'axis-line'}));
+      g.push(make('text',{x:x(t),y:H-11,'text-anchor':j===0?'start':j===tickN-1?'end':'middle',class:'axis-text'},short.format(stamp(iso(t)))));
+    }
+    const sel=set.find(a=>a.date===selectedDate);
+    selectedLine=make('line',{x1:x(sel.t),x2:x(sel.t),y1:T,y2:T+ph,class:'selected'});
+    g.push(selectedLine);
+    for(const a of set)for(let i=0;i<d.stations.length;i++){
+      const v=a.v[i]; if(v===null||!visible[i])continue;
+      g.push(make('circle',{cx:x(a.t),cy:y(v),r:3.2,fill:d.stations[i].color,class:'mark'}));
+    }
+    for(let i=0;i<d.stations.length;i++){
+      const v=sel.v[i];if(v===null||!visible[i])continue;
+      g.push(make('circle',{cx:x(sel.t),cy:y(v),r:5,fill:d.stations[i].color,class:'mark active'}));
+    }
+    const hit=make('rect',{x:L,y:T,width:pw,height:ph,class:'hit','aria-hidden':'true'});
+    hit.addEventListener('pointermove',ev=>{
+      if(ev.pointerType==='touch')return;
+      const rect=svg.getBoundingClientRect();hover(ev.clientX-rect.left,ev.clientY-rect.top,hit);
+    });
+    hit.addEventListener('pointerleave',hide);
+    hit.addEventListener('click',ev=>{
+      const rect=svg.getBoundingClientRect(),px=ev.clientX-rect.left;
+      const dat=nearest(left+(px-L)*span/pw);
+      if(Math.abs(x(dat.t)-px)<=25)selectDate(dat);
+    });
+    g.push(hit);svg.replaceChildren(...g);
+  }
+  for(const [i,s] of d.stations.entries()){
+    const li=html('li'),b=html('button'),sw=html('span',undefined,'sw');
+    sw.style.setProperty('--sw',s.color);sw.setAttribute('aria-hidden','true');
+    b.type='button';b.setAttribute('aria-pressed','true');b.append(sw,document.createTextNode(s.label));
+    b.addEventListener('click',()=>{if(visible[i]&&visible.filter(Boolean).length===1){el('status').textContent='Mantieni almeno una stazione visibile.';return;}visible[i]=!visible[i];b.setAttribute('aria-pressed',String(visible[i]));hide();draw();readings();});
+    li.append(b);legend.append(li);
+  }
+  period.addEventListener('change',sync);
+  day.addEventListener('change',()=>selectDate(set.find(r=>r.date===day.value)));
+  const csv=['data_nel_file_comunale;stazione_id_amat;stazione;no2_massimo_orario_ug_m3;giorno_misura_verificato_arpa'];
+  for(const a of all)d.stations.forEach((s,i)=>csv.push([a.date,s.id,s.label,a.v[i]===null?'':String(a.v[i]).replace('.',','),observed[a.date]??''].join(';')));
+  el('csv').href=URL.createObjectURL(new Blob(['\ufeff',csv.join('\r\n')+'\r\n'],{type:'text/csv;charset=utf-8'}));
+  new ResizeObserver(()=>{hide();draw();}).observe(wrap);
+  sync();
+})();
+</script>
+<script>
+(()=>{if(window.parent===window)return;let last=0;const send=()=>{const h=Math.ceil(document.documentElement.getBoundingClientRect().height);if(h!==last){last=h;window.parent.postMessage({infodataFrame:'no2-milano-2026',height:h},'*');}};
+new ResizeObserver(send).observe(document.documentElement);document.addEventListener('toggle',send,true);window.addEventListener('load',send);})();
+</script>
+</body>
+</html>
